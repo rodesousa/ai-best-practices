@@ -41,3 +41,10 @@ CLAUDE.md says X  ←→  code says Y
                             ↓
                   trust the code, flag the tension to Roberto
 ```
+
+---
+
+## BB4 — Bug Fix Starts with a Failing Test
+
+When a bug is reported, don't jump to the fix. Write a regression test that
+reproduces the bug first, then fix the code and prove it with the passing test. This gives the human a verifiable artifact — not just "trust me, it works."
