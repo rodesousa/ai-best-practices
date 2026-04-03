@@ -11,3 +11,5 @@
 **Zustand for state management** — Minimal boilerplate, simple API, no provider wrapper needed. Rejected: React Context (more boilerplate with reducers/providers), Redux (overkill for MVP).
 
 **Simplified scope mapping (scope 1 & 3 only)** — For MVP, categories map to scope 1 (énergie fixe/mobile) or scope 3 (all others). Scope 2 (electricity purchased) omitted to keep data model simple. Rejected: full BEGES scope mapping (adds complexity, not needed for UX validation).
+
+**Popover + cmdk combobox for emission factor search** — Uses existing shadcn/ui Popover + Command components to create a searchable dropdown. Search matches across name, value, unit, location, and arborescence fields. Rejected: external combobox library (unnecessary dependency), basic Select with filter (cmdk already installed and provides better UX).

@@ -33,18 +33,18 @@
 ---
 
 ## Phase 4: Page Bilan — Tableaux Éditables
-**Status:** 🔄 IN_PROGRESS
+**Status:** ✅ DONE
 - [x] Navigation par catégorie (tabs)
 - [x] Tableau éditable avec colonnes : Catégorie, Sous-catégorie, Donnée, Unité, Facteur d'émission, Ventilation, Incertitude, Résultat tCO2e
 - [x] Input numérique pour la colonne Donnée
 - [x] Dropdown filtré par catégorie pour la colonne Unité
-- [ ] Dropdown recherchable pour Facteur d'émission (affiche nom, valeur, unité, localisation, arborescence)
+- [x] Dropdown recherchable pour Facteur d'émission (affiche nom, valeur, unité, localisation, arborescence)
 - [x] Dropdown pour Ventilation (alimenté depuis les settings)
 - [x] Dropdown pour Incertitude (0-10%, 10-30%, 30-50%, 50-70%, 70-90%, 90-100%)
 - [x] Calcul automatique : donnée × facteur d'émission = tCO2e
 - [x] Résumé en haut : total tCO2e + répartition par scope
 
-**Notes:** Installed shadcn/ui tabs, table, input, select, badge, popover, command components. Built full bilan page with 9 category tabs, editable table per category, scope summary cards. FE dropdown shows name + value/unit/location but is not yet searchable (uses standard select, not combobox). Also includes add/duplicate/delete line actions (Phase 5 partially done). Results in kgCO2e converted to tCO2e for display.
+**Notes:** Installed shadcn/ui tabs, table, input, select, badge, popover, command components. Built full bilan page with 9 category tabs, editable table per category, scope summary cards. FE dropdown is now a searchable combobox (Popover + Command/cmdk) — searches across name, value, unit, location, and arborescence. Also includes add/duplicate/delete line actions (Phase 5 partially done). Results in kgCO2e converted to tCO2e for display.
 
 ---
 

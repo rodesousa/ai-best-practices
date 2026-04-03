@@ -25,6 +25,15 @@ import {
   SelectItem,
 } from "~/components/ui/select";
 import { Badge } from "~/components/ui/badge";
+import { Popover, PopoverTrigger, PopoverContent } from "~/components/ui/popover";
+import {
+  Command,
+  CommandInput,
+  CommandList,
+  CommandEmpty,
+  CommandItem,
+} from "~/components/ui/command";
+import { CheckIcon, ChevronsUpDownIcon } from "lucide-react";
 
 const uncertaintyOptions: Uncertainty[] = [
   "0-10%",
@@ -239,6 +248,62 @@ function CategoryTable({
   );
 }
 
+function EmissionFactorCombobox({
+  value,
+  factors,
+  onChange,
+}: {
+  value: string;
+  factors: { id: string; name: string; value: number; unit: string; location: string; arborescence: string }[];
+  onChange: (val: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const selected = factors.find((f) => f.id === value);
+
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger
+        className="flex h-7 w-48 items-center justify-between rounded-md border border-input bg-background px-2 text-xs hover:bg-accent hover:text-accent-foreground cursor-pointer"
+      >
+        <span className="truncate">
+          {selected ? selected.name : <span className="text-muted-foreground">Sélectionner FE</span>}
+        </span>
+        <ChevronsUpDownIcon className="ml-1 size-3 shrink-0 opacity-50" />
+      </PopoverTrigger>
+      <PopoverContent className="w-72 p-0" align="start">
+        <Command>
+          <CommandInput placeholder="Rechercher un facteur..." />
+          <CommandList>
+            <CommandEmpty>Aucun facteur trouvé.</CommandEmpty>
+            {factors.map((f) => (
+              <CommandItem
+                key={f.id}
+                value={`${f.name} ${f.value} ${f.unit} ${f.location} ${f.arborescence}`}
+                onSelect={() => {
+                  onChange(f.id === value ? "" : f.id);
+                  setOpen(false);
+                }}
+                data-checked={f.id === value}
+              >
+                <div className="flex flex-col gap-0.5">
+                  <span className="text-sm">{f.name}</span>
+                  <span className="text-[10px] text-muted-foreground">
+                    {f.value} {f.unit} · {f.location}
+                  </span>
+                  <span className="text-[10px] text-muted-foreground/60">
+                    {f.arborescence}
+                  </span>
+                </div>
+                {f.id === value && <CheckIcon className="ml-auto size-3" />}
+              </CommandItem>
+            ))}
+          </CommandList>
+        </Command>
+      </PopoverContent>
+    </Popover>
+  );
+}
+
 function ActivityLineRow({
   line,
   units,
@@ -305,26 +370,11 @@ function ActivityLineRow({
 
       {/* Facteur d'émission */}
       <TableCell>
-        <Select
+        <EmissionFactorCombobox
           value={line.emissionFactorId}
-          onValueChange={(val) => updateLine(line.id, { emissionFactorId: val ?? "" })}
-        >
-          <SelectTrigger size="sm" className="w-48 text-xs">
-            <SelectValue placeholder="Sélectionner FE" />
-          </SelectTrigger>
-          <SelectContent>
-            {factors.map((f) => (
-              <SelectItem key={f.id} value={f.id}>
-                <span className="flex flex-col gap-0.5">
-                  <span>{f.name}</span>
-                  <span className="text-[10px] text-muted-foreground">
-                    {f.value} {f.unit} · {f.location}
-                  </span>
-                </span>
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+          factors={factors}
+          onChange={(val) => updateLine(line.id, { emissionFactorId: val })}
+        />
       </TableCell>
 
       {/* Ventilation */}
