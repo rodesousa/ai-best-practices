@@ -70,12 +70,12 @@
 ---
 
 ## Phase 7: Page Paramètres Entreprise
-**Status:** ⏳ PENDING
-- [ ] Interface pour ajouter/supprimer des labels de ventilation
-- [ ] Persistance en mémoire (state global)
-- [ ] Labels disponibles dans les dropdowns de ventilation des tableaux
+**Status:** ✅ DONE
+- [x] Interface pour ajouter/supprimer des labels de ventilation
+- [x] Persistance en mémoire (state global)
+- [x] Labels disponibles dans les dropdowns de ventilation des tableaux
 
-**Notes:**
+**Notes:** Settings page displays ventilation labels as removable badges. Form with text input + submit button to add new labels (duplicate prevention handled by store). Empty state message shown when no ventilations exist. Labels are already wired to bilan dropdowns via zustand store (addVentilation/removeVentilation actions existed from Phase 2).
 
 ---
 
