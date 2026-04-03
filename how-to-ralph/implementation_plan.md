@@ -90,10 +90,10 @@
 ---
 
 ## Phase 9: Polish & Cohérence
-**Status:** ⏳ PENDING
+**Status:** 🔄 IN_PROGRESS
 - [ ] Vérifier la navigation entre toutes les pages
-- [ ] Responsive basique (desktop first, mais pas cassé sur tablette)
+- [x] Responsive basique (desktop first, mais pas cassé sur tablette)
 - [ ] États vides (pas de données) avec messages placeholder
 - [ ] Cohérence visuelle sur toutes les pages
 
-**Notes:**
+**Notes:** Responsive: added collapsible sidebar with hamburger menu on mobile (<768px), responsive grid columns for scope cards (1 col mobile → 3 cols sm+), flex-wrap on bilan header buttons, responsive padding (p-4 mobile → p-6 desktop). Tables keep horizontal scroll via overflow-x-auto.

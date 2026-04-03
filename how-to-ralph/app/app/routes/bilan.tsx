@@ -132,9 +132,9 @@ export default function Bilan() {
   }
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="p-4 md:p-6 space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <Link
             to="/"
@@ -146,7 +146,7 @@ export default function Bilan() {
             Bilan — {assessment.clientName}
           </h2>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <button
             onClick={handleImport}
             className="inline-flex items-center gap-1.5 rounded-md border border-input bg-background px-3 py-1.5 text-sm font-medium hover:bg-accent hover:text-accent-foreground transition-colors cursor-pointer"
@@ -172,7 +172,7 @@ export default function Bilan() {
       </div>
 
       {/* Scope summary */}
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <ScopeCard label="Total" value={totalTco2e} />
         <ScopeCard label="Scope 1" value={scopeTotals[1]} />
         <ScopeCard label="Scope 3" value={scopeTotals[3]} />

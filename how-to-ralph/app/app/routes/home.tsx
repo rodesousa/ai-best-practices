@@ -17,7 +17,7 @@ const statusConfig = {
 
 export default function Home() {
   return (
-    <div className="p-6">
+    <div className="p-4 md:p-6">
       <h2 className="text-2xl font-bold mb-6">Bilans Carbone</h2>
       <div className="grid gap-3">
         {assessments.map((a) => {
