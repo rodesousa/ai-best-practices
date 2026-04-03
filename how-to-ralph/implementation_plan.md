@@ -12,14 +12,14 @@
 ---
 
 ## Phase 2: Données Mockées
-**Status:** ⏳ PENDING
-- [ ] Créer le fichier de mock des bilans (5 clients : Hectare, NEO2, Aurys, Altavia, Irbis)
-- [ ] Créer le fichier de mock des catégories BEGES (Énergie fixe, Énergie mobile, Transport marchandises, Transport personnes, Achats biens, Achats services, Déchets, Immobilisations, Autres)
-- [ ] Créer le fichier de mock des facteurs d'émission (~20-30 FE par catégorie avec nom, valeur, unité, localisation, arborescence)
-- [ ] Créer le fichier de mock des unités par catégorie
-- [ ] Créer le state management (React context ou zustand) pour stocker les données en mémoire (lignes, ventilations, settings)
+**Status:** ✅ DONE
+- [x] Créer le fichier de mock des bilans (5 clients : Hectare, NEO2, Aurys, Altavia, Irbis)
+- [x] Créer le fichier de mock des catégories BEGES (Énergie fixe, Énergie mobile, Transport marchandises, Transport personnes, Achats biens, Achats services, Déchets, Immobilisations, Autres)
+- [x] Créer le fichier de mock des facteurs d'émission (~20-30 FE par catégorie avec nom, valeur, unité, localisation, arborescence)
+- [x] Créer le fichier de mock des unités par catégorie
+- [x] Créer le state management (React context ou zustand) pour stocker les données en mémoire (lignes, ventilations, settings)
 
-**Notes:**
+**Notes:** Used zustand for state management (minimal boilerplate). Created 28 emission factors across all 9 BEGES categories. Mock data includes sample activity lines for Hectare and NEO2 assessments. Types defined in `app/data/types.ts`. Scope mapping simplified: scope 1 = énergie fixe/mobile, scope 3 = all others (scope 2 skipped for MVP simplicity).
 
 ---
 
