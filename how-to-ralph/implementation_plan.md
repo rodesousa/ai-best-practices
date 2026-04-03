@@ -80,12 +80,12 @@
 ---
 
 ## Phase 8: Page Résultats
-**Status:** ⏳ PENDING
-- [ ] Vue synthétique : total par scope (1, 2, 3) et par catégorie
-- [ ] Bar chart de répartition des émissions (librairie légère : recharts)
-- [ ] Boutons d'export placeholder (toast)
+**Status:** ✅ DONE
+- [x] Vue synthétique : total par scope (1, 2, 3) et par catégorie
+- [x] Bar chart de répartition des émissions (librairie légère : recharts)
+- [x] Boutons d'export placeholder (toast)
 
-**Notes:**
+**Notes:** Installed recharts. Results page shows 3 scope summary cards (Total, Scope 1, Scope 3), a colored bar chart of emissions by category with tooltip, and a detail table with category name, scope, tCO2e, and percentage. Empty states handled. Back link to bilan page. Export BEGES button with toast placeholder.
 
 ---
 

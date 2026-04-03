@@ -14,4 +14,6 @@
 
 **Sonner for toast notifications** — Lightweight, zero-config toast library with good defaults and rich toast variants. Rejected: react-hot-toast (less styling options), react-toastify (heavier, more config needed).
 
+**Recharts for bar chart** — Lightweight, composable charting library with good React 19 support and responsive containers. Rejected: chart.js (heavier, canvas-based, less React-idiomatic), visx (lower-level, more code for simple charts), d3 directly (overkill for a single bar chart).
+
 **Popover + cmdk combobox for emission factor search** — Uses existing shadcn/ui Popover + Command components to create a searchable dropdown. Search matches across name, value, unit, location, and arborescence fields. Rejected: external combobox library (unnecessary dependency), basic Select with filter (cmdk already installed and provides better UX).
