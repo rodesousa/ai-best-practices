@@ -1,0 +1,99 @@
+# Implementation Plan
+
+## Phase 1: Project Setup & Routing
+**Status:** ✅ DONE
+- [x] Init projet React + React Router v7 (Vite)
+- [x] Installer Tailwind CSS + shadcn/ui
+- [x] Configurer les routes : `/` (liste bilans), `/bilan/:id` (bilan principal), `/bilan/:id/resultats` (résultats), `/settings` (paramètres)
+- [x] Créer le layout principal (sidebar navigation + header)
+
+**Notes:** Used `create-react-router` scaffold (includes Tailwind v4 out of the box). shadcn/ui initialized with default config. Layout has sidebar with nav links. All 4 route stubs created.
+
+---
+
+## Phase 2: Données Mockées
+**Status:** ⏳ PENDING
+- [ ] Créer le fichier de mock des bilans (5 clients : Hectare, NEO2, Aurys, Altavia, Irbis)
+- [ ] Créer le fichier de mock des catégories BEGES (Énergie fixe, Énergie mobile, Transport marchandises, Transport personnes, Achats biens, Achats services, Déchets, Immobilisations, Autres)
+- [ ] Créer le fichier de mock des facteurs d'émission (~20-30 FE par catégorie avec nom, valeur, unité, localisation, arborescence)
+- [ ] Créer le fichier de mock des unités par catégorie
+- [ ] Créer le state management (React context ou zustand) pour stocker les données en mémoire (lignes, ventilations, settings)
+
+**Notes:**
+
+---
+
+## Phase 3: Page Liste des Bilans
+**Status:** ⏳ PENDING
+- [ ] Afficher la liste des 5 bilans mockés (nom client, statut, date)
+- [ ] Navigation vers `/bilan/:id` au clic
+
+**Notes:**
+
+---
+
+## Phase 4: Page Bilan — Tableaux Éditables
+**Status:** ⏳ PENDING
+- [ ] Navigation par catégorie (tabs)
+- [ ] Tableau éditable avec colonnes : Catégorie, Sous-catégorie, Donnée, Unité, Facteur d'émission, Ventilation, Incertitude, Résultat tCO2e
+- [ ] Input numérique pour la colonne Donnée
+- [ ] Dropdown filtré par catégorie pour la colonne Unité
+- [ ] Dropdown recherchable pour Facteur d'émission (affiche nom, valeur, unité, localisation, arborescence)
+- [ ] Dropdown pour Ventilation (alimenté depuis les settings)
+- [ ] Dropdown pour Incertitude (0-10%, 10-30%, 30-50%, 50-70%, 70-90%, 90-100%)
+- [ ] Calcul automatique : donnée × facteur d'émission = tCO2e
+- [ ] Résumé en haut : total tCO2e + répartition par scope
+
+**Notes:**
+
+---
+
+## Phase 5: Actions sur les Lignes
+**Status:** ⏳ PENDING
+- [ ] Bouton ajouter une ligne (avec catégorie par défaut selon la section)
+- [ ] Bouton dupliquer une ligne
+- [ ] Bouton supprimer une ligne
+- [ ] Lignes avec champs manquants autorisées (skipped dans le calcul)
+
+**Notes:**
+
+---
+
+## Phase 6: Boutons Placeholder (Import / Export)
+**Status:** ⏳ PENDING
+- [ ] Bouton "Importer template" → toast succès + remplissage des tableaux avec données mockées
+- [ ] Bouton "Exporter BEGES" → toast "Export en cours..."
+- [ ] Bouton "Exporter tableau" → toast "Export en cours..."
+
+**Notes:**
+
+---
+
+## Phase 7: Page Paramètres Entreprise
+**Status:** ⏳ PENDING
+- [ ] Interface pour ajouter/supprimer des labels de ventilation
+- [ ] Persistance en mémoire (state global)
+- [ ] Labels disponibles dans les dropdowns de ventilation des tableaux
+
+**Notes:**
+
+---
+
+## Phase 8: Page Résultats
+**Status:** ⏳ PENDING
+- [ ] Vue synthétique : total par scope (1, 2, 3) et par catégorie
+- [ ] Bar chart de répartition des émissions (librairie légère : recharts)
+- [ ] Boutons d'export placeholder (toast)
+
+**Notes:**
+
+---
+
+## Phase 9: Polish & Cohérence
+**Status:** ⏳ PENDING
+- [ ] Vérifier la navigation entre toutes les pages
+- [ ] Responsive basique (desktop first, mais pas cassé sur tablette)
+- [ ] États vides (pas de données) avec messages placeholder
+- [ ] Cohérence visuelle sur toutes les pages
+
+**Notes:**
