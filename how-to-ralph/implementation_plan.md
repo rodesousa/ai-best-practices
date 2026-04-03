@@ -60,12 +60,12 @@
 ---
 
 ## Phase 6: Boutons Placeholder (Import / Export)
-**Status:** ⏳ PENDING
-- [ ] Bouton "Importer template" → toast succès + remplissage des tableaux avec données mockées
-- [ ] Bouton "Exporter BEGES" → toast "Export en cours..."
-- [ ] Bouton "Exporter tableau" → toast "Export en cours..."
+**Status:** ✅ DONE
+- [x] Bouton "Importer template" → toast succès + remplissage des tableaux avec données mockées
+- [x] Bouton "Exporter BEGES" → toast "Export en cours..."
+- [x] Bouton "Exporter tableau" → toast "Export en cours..."
 
-**Notes:**
+**Notes:** Installed `sonner` for toast notifications. Added `<Toaster>` to layout. Three buttons in bilan page header: "Importer template" replaces current assessment lines with 8 mock lines across categories and shows success toast; "Exporter BEGES" and "Exporter tableau" show info toast placeholders. Used lucide Upload/Download icons.
 
 ---
 

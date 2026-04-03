@@ -1,4 +1,5 @@
 import { NavLink, Outlet } from "react-router";
+import { Toaster } from "sonner";
 
 const navItems = [
   { to: "/", label: "Bilans" },
@@ -36,6 +37,7 @@ export default function AppLayout() {
       <main className="flex-1 overflow-auto bg-background">
         <Outlet />
       </main>
+      <Toaster position="bottom-right" richColors />
     </div>
   );
 }

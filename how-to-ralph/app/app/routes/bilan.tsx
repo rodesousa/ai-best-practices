@@ -33,7 +33,8 @@ import {
   CommandEmpty,
   CommandItem,
 } from "~/components/ui/command";
-import { CheckIcon, ChevronsUpDownIcon } from "lucide-react";
+import { CheckIcon, ChevronsUpDownIcon, UploadIcon, DownloadIcon } from "lucide-react";
+import { toast } from "sonner";
 
 const uncertaintyOptions: Uncertainty[] = [
   "0-10%",
@@ -60,7 +61,40 @@ export default function Bilan() {
   const addLine = useStore((s) => s.addLine);
   const duplicateLine = useStore((s) => s.duplicateLine);
 
+  const setLines = useStore((s) => s.setLines);
+
   const [activeTab, setActiveTab] = useState<string>(categories[0].id);
+
+  const handleImport = () => {
+    const importedLines: ActivityLine[] = [
+      { id: newLineId(), assessmentId: id!, categoryId: "energie_fixe", subcategory: "Gaz naturel bureaux", data: 55000, unitId: "kWh", emissionFactorId: "ef_gaz_nat", ventilation: "Site Paris", uncertainty: "10-30%", resultTco2e: null },
+      { id: newLineId(), assessmentId: id!, categoryId: "energie_fixe", subcategory: "Électricité", data: 98000, unitId: "kWh", emissionFactorId: "ef_elec_fr", ventilation: "Site Paris", uncertainty: "0-10%", resultTco2e: null },
+      { id: newLineId(), assessmentId: id!, categoryId: "energie_mobile", subcategory: "Flotte diesel", data: 12000, unitId: "litre", emissionFactorId: "ef_diesel", ventilation: "", uncertainty: "10-30%", resultTco2e: null },
+      { id: newLineId(), assessmentId: id!, categoryId: "transport_personnes", subcategory: "Déplacements avion", data: 18000, unitId: "passagerkm", emissionFactorId: "ef_avion_court", ventilation: "BU Marketing", uncertainty: "30-50%", resultTco2e: null },
+      { id: newLineId(), assessmentId: id!, categoryId: "achats_biens", subcategory: "Papier bureau", data: 500, unitId: "kg", emissionFactorId: "ef_papier", ventilation: "", uncertainty: "10-30%", resultTco2e: null },
+      { id: newLineId(), assessmentId: id!, categoryId: "achats_services", subcategory: "Nettoyage locaux", data: 45000, unitId: "euro", emissionFactorId: "ef_nettoyage", ventilation: "Site Lyon", uncertainty: "30-50%", resultTco2e: null },
+      { id: newLineId(), assessmentId: id!, categoryId: "dechets", subcategory: "Déchets ménagers", data: 3200, unitId: "kg", emissionFactorId: "ef_dechets_enf", ventilation: "", uncertainty: "50-70%", resultTco2e: null },
+      { id: newLineId(), assessmentId: id!, categoryId: "immobilisations", subcategory: "Bureaux siège", data: 1200, unitId: "m2", emissionFactorId: "ef_batiment", ventilation: "Site Paris", uncertainty: "30-50%", resultTco2e: null },
+    ];
+    // Keep lines from other assessments, replace lines for this assessment
+    const otherLines = lines.filter((l) => l.assessmentId !== id);
+    setLines([...otherLines, ...importedLines]);
+    toast.success("Template importé avec succès", {
+      description: `${importedLines.length} lignes importées pour ${assessment?.clientName}.`,
+    });
+  };
+
+  const handleExportBeges = () => {
+    toast.info("Export en cours...", {
+      description: "Le rapport BEGES sera téléchargé sous peu.",
+    });
+  };
+
+  const handleExportTableau = () => {
+    toast.info("Export en cours...", {
+      description: "Le tableau sera exporté au format Excel.",
+    });
+  };
 
   const assessmentLines = useMemo(
     () => lines.filter((l) => l.assessmentId === id),
@@ -111,6 +145,29 @@ export default function Bilan() {
           <h2 className="text-2xl font-bold mt-1">
             Bilan — {assessment.clientName}
           </h2>
+        </div>
+        <div className="flex gap-2">
+          <button
+            onClick={handleImport}
+            className="inline-flex items-center gap-1.5 rounded-md border border-input bg-background px-3 py-1.5 text-sm font-medium hover:bg-accent hover:text-accent-foreground transition-colors cursor-pointer"
+          >
+            <UploadIcon className="size-4" />
+            Importer template
+          </button>
+          <button
+            onClick={handleExportBeges}
+            className="inline-flex items-center gap-1.5 rounded-md border border-input bg-background px-3 py-1.5 text-sm font-medium hover:bg-accent hover:text-accent-foreground transition-colors cursor-pointer"
+          >
+            <DownloadIcon className="size-4" />
+            Exporter BEGES
+          </button>
+          <button
+            onClick={handleExportTableau}
+            className="inline-flex items-center gap-1.5 rounded-md border border-input bg-background px-3 py-1.5 text-sm font-medium hover:bg-accent hover:text-accent-foreground transition-colors cursor-pointer"
+          >
+            <DownloadIcon className="size-4" />
+            Exporter tableau
+          </button>
         </div>
       </div>
 
