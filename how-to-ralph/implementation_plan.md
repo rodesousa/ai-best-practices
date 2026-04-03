@@ -33,29 +33,29 @@
 ---
 
 ## Phase 4: Page Bilan — Tableaux Éditables
-**Status:** ⏳ PENDING
-- [ ] Navigation par catégorie (tabs)
-- [ ] Tableau éditable avec colonnes : Catégorie, Sous-catégorie, Donnée, Unité, Facteur d'émission, Ventilation, Incertitude, Résultat tCO2e
-- [ ] Input numérique pour la colonne Donnée
-- [ ] Dropdown filtré par catégorie pour la colonne Unité
+**Status:** 🔄 IN_PROGRESS
+- [x] Navigation par catégorie (tabs)
+- [x] Tableau éditable avec colonnes : Catégorie, Sous-catégorie, Donnée, Unité, Facteur d'émission, Ventilation, Incertitude, Résultat tCO2e
+- [x] Input numérique pour la colonne Donnée
+- [x] Dropdown filtré par catégorie pour la colonne Unité
 - [ ] Dropdown recherchable pour Facteur d'émission (affiche nom, valeur, unité, localisation, arborescence)
-- [ ] Dropdown pour Ventilation (alimenté depuis les settings)
-- [ ] Dropdown pour Incertitude (0-10%, 10-30%, 30-50%, 50-70%, 70-90%, 90-100%)
-- [ ] Calcul automatique : donnée × facteur d'émission = tCO2e
-- [ ] Résumé en haut : total tCO2e + répartition par scope
+- [x] Dropdown pour Ventilation (alimenté depuis les settings)
+- [x] Dropdown pour Incertitude (0-10%, 10-30%, 30-50%, 50-70%, 70-90%, 90-100%)
+- [x] Calcul automatique : donnée × facteur d'émission = tCO2e
+- [x] Résumé en haut : total tCO2e + répartition par scope
 
-**Notes:**
+**Notes:** Installed shadcn/ui tabs, table, input, select, badge, popover, command components. Built full bilan page with 9 category tabs, editable table per category, scope summary cards. FE dropdown shows name + value/unit/location but is not yet searchable (uses standard select, not combobox). Also includes add/duplicate/delete line actions (Phase 5 partially done). Results in kgCO2e converted to tCO2e for display.
 
 ---
 
 ## Phase 5: Actions sur les Lignes
-**Status:** ⏳ PENDING
-- [ ] Bouton ajouter une ligne (avec catégorie par défaut selon la section)
-- [ ] Bouton dupliquer une ligne
-- [ ] Bouton supprimer une ligne
-- [ ] Lignes avec champs manquants autorisées (skipped dans le calcul)
+**Status:** ✅ DONE
+- [x] Bouton ajouter une ligne (avec catégorie par défaut selon la section)
+- [x] Bouton dupliquer une ligne
+- [x] Bouton supprimer une ligne
+- [x] Lignes avec champs manquants autorisées (skipped dans le calcul)
 
-**Notes:**
+**Notes:** Implemented as part of Phase 4. Add line button at bottom of each category table. Duplicate/delete buttons per row. Lines with missing data or emission factor show "—" for result and are skipped in scope totals.
 
 ---
 
