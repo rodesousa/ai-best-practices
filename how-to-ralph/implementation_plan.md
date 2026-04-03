@@ -24,11 +24,11 @@
 ---
 
 ## Phase 3: Page Liste des Bilans
-**Status:** ⏳ PENDING
-- [ ] Afficher la liste des 5 bilans mockés (nom client, statut, date)
-- [ ] Navigation vers `/bilan/:id` au clic
+**Status:** ✅ DONE
+- [x] Afficher la liste des 5 bilans mockés (nom client, statut, date)
+- [x] Navigation vers `/bilan/:id` au clic
 
-**Notes:**
+**Notes:** List displays all 5 assessments as clickable cards with client name, formatted date (fr-FR locale), and colored status badge (Brouillon/En cours/Terminé). Each card links to `/bilan/:id`.
 
 ---
 
