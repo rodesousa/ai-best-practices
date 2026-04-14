@@ -118,3 +118,12 @@
 - [x] Ajouter un effet hover visuel sur les cards Total / Scope 1 / Scope 3 de la page bilan
 
 **Notes:** Added transition + hover effects (border primary/50, shadow-md, slight -translate-y) on ScopeCard in bilan.tsx. Subtle lift + glow on hover.
+
+---
+
+## Phase 12: UI tweaks — tabs & cards bilans
+**Status:** ✅ DONE
+- [x] Agrandir les tabs de catégorie sur la page bilan (taille plus grosse) + ajouter un effet hover
+- [x] Ajouter des couleurs sur chaque carte de la liste des bilans (page d'accueil `/`)
+
+**Notes:** Bilan tabs: `text-base px-4 py-2` (bigger) + `hover:bg-accent/60` for hover feedback; TabsList switched to `h-auto gap-2` so wrapped tabs don't get cramped. Home cards: per-client color palette (emerald/sky/amber/fuchsia/indigo) via a thick colored left border + circular initial avatar on the left.

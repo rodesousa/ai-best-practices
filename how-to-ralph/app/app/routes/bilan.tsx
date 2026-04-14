@@ -231,9 +231,13 @@ export default function Bilan() {
 
       {/* Category tabs + table */}
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList variant="line" className="flex-wrap">
+        <TabsList variant="line" className="flex-wrap h-auto gap-2">
           {categories.map((cat) => (
-            <TabsTrigger key={cat.id} value={cat.id}>
+            <TabsTrigger
+              key={cat.id}
+              value={cat.id}
+              className="text-base px-4 py-2 hover:bg-accent/60 hover:text-foreground"
+            >
               {cat.name}
             </TabsTrigger>
           ))}
