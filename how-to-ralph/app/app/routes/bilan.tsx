@@ -33,7 +33,17 @@ import {
   CommandEmpty,
   CommandItem,
 } from "~/components/ui/command";
-import { CheckIcon, ChevronsUpDownIcon, UploadIcon, DownloadIcon } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+  DialogClose,
+} from "~/components/ui/dialog";
+import { Button } from "~/components/ui/button";
+import { CheckIcon, ChevronsUpDownIcon, UploadIcon, DownloadIcon, FileSpreadsheetIcon, CheckCircle2Icon } from "lucide-react";
 import { toast } from "sonner";
 
 const uncertaintyOptions: Uncertainty[] = [
@@ -62,25 +72,66 @@ export default function Bilan() {
   const duplicateLine = useStore((s) => s.duplicateLine);
 
   const setLines = useStore((s) => s.setLines);
+  const addVentilation = useStore((s) => s.addVentilation);
 
   const [activeTab, setActiveTab] = useState<string>(categories[0].id);
+  const [importModalOpen, setImportModalOpen] = useState(false);
+  const [importFileUploaded, setImportFileUploaded] = useState(false);
 
-  const handleImport = () => {
-    const importedLines: ActivityLine[] = [
-      { id: newLineId(), assessmentId: id!, categoryId: "energie_fixe", subcategory: "Gaz naturel bureaux", data: 55000, unitId: "kWh", emissionFactorId: "ef_gaz_nat", ventilation: "Site Paris", uncertainty: "10-30%", resultTco2e: null },
-      { id: newLineId(), assessmentId: id!, categoryId: "energie_fixe", subcategory: "Électricité", data: 98000, unitId: "kWh", emissionFactorId: "ef_elec_fr", ventilation: "Site Paris", uncertainty: "0-10%", resultTco2e: null },
-      { id: newLineId(), assessmentId: id!, categoryId: "energie_mobile", subcategory: "Flotte diesel", data: 12000, unitId: "litre", emissionFactorId: "ef_diesel", ventilation: "", uncertainty: "10-30%", resultTco2e: null },
-      { id: newLineId(), assessmentId: id!, categoryId: "transport_personnes", subcategory: "Déplacements avion", data: 18000, unitId: "passagerkm", emissionFactorId: "ef_avion_court", ventilation: "BU Marketing", uncertainty: "30-50%", resultTco2e: null },
-      { id: newLineId(), assessmentId: id!, categoryId: "achats_biens", subcategory: "Papier bureau", data: 500, unitId: "kg", emissionFactorId: "ef_papier", ventilation: "", uncertainty: "10-30%", resultTco2e: null },
-      { id: newLineId(), assessmentId: id!, categoryId: "achats_services", subcategory: "Nettoyage locaux", data: 45000, unitId: "euro", emissionFactorId: "ef_nettoyage", ventilation: "Site Lyon", uncertainty: "30-50%", resultTco2e: null },
-      { id: newLineId(), assessmentId: id!, categoryId: "dechets", subcategory: "Déchets ménagers", data: 3200, unitId: "kg", emissionFactorId: "ef_dechets_enf", ventilation: "", uncertainty: "50-70%", resultTco2e: null },
-      { id: newLineId(), assessmentId: id!, categoryId: "immobilisations", subcategory: "Bureaux siège", data: 1200, unitId: "m2", emissionFactorId: "ef_batiment", ventilation: "Site Paris", uncertainty: "30-50%", resultTco2e: null },
-    ];
-    // Keep lines from other assessments, replace lines for this assessment
-    const otherLines = lines.filter((l) => l.assessmentId !== id);
-    setLines([...otherLines, ...importedLines]);
+  // Mock imported lines based on the real CSV data collection template structure
+  const mockImportedLines: ActivityLine[] = useMemo(() => [
+    // 1.1 Énergie Source Fixe - Électricité
+    { id: newLineId(), assessmentId: id!, categoryId: "energie_fixe", subcategory: "Électricité", data: 87500, unitId: "kWh", emissionFactorId: "ef_elec_fr", ventilation: "Site Paris", uncertainty: "", resultTco2e: null },
+    { id: newLineId(), assessmentId: id!, categoryId: "energie_fixe", subcategory: "Électricité", data: 42000, unitId: "kWh", emissionFactorId: "ef_elec_fr", ventilation: "Site Lyon", uncertainty: "", resultTco2e: null },
+    { id: newLineId(), assessmentId: id!, categoryId: "energie_fixe", subcategory: "Électricité", data: 15300, unitId: "kWh", emissionFactorId: "ef_elec_fr", ventilation: "Site Marseille", uncertainty: "", resultTco2e: null },
+    // 1.1 Énergie Source Fixe - Gaz
+    { id: newLineId(), assessmentId: id!, categoryId: "energie_fixe", subcategory: "Gaz", data: 63000, unitId: "kWh", emissionFactorId: "ef_gaz_nat", ventilation: "Site Paris", uncertainty: "", resultTco2e: null },
+    { id: newLineId(), assessmentId: id!, categoryId: "energie_fixe", subcategory: "Gaz", data: 28000, unitId: "kWh", emissionFactorId: "ef_gaz_nat", ventilation: "Site Lyon", uncertainty: "", resultTco2e: null },
+    // 1.1 Énergie Source Fixe - Fluide frigorigène
+    { id: newLineId(), assessmentId: id!, categoryId: "energie_fixe", subcategory: "Fluide frigorigène", data: 12, unitId: "kg", emissionFactorId: "", ventilation: "Site Paris", uncertainty: "", resultTco2e: null },
+    // 1.2 Énergie Source Mobile
+    { id: newLineId(), assessmentId: id!, categoryId: "energie_mobile", subcategory: "Berline diesel", data: 35000, unitId: "km", emissionFactorId: "ef_diesel", ventilation: "", uncertainty: "", resultTco2e: null },
+    { id: newLineId(), assessmentId: id!, categoryId: "energie_mobile", subcategory: "Citadine essence", data: 18500, unitId: "km", emissionFactorId: "ef_essence", ventilation: "", uncertainty: "", resultTco2e: null },
+    { id: newLineId(), assessmentId: id!, categoryId: "energie_mobile", subcategory: "SUV diesel", data: 22000, unitId: "km", emissionFactorId: "ef_diesel", ventilation: "", uncertainty: "", resultTco2e: null },
+    // 2.1 Parc Immobilier
+    { id: newLineId(), assessmentId: id!, categoryId: "immobilisations", subcategory: "Bâtiment bureaux Paris", data: 2500, unitId: "m2", emissionFactorId: "ef_batiment", ventilation: "Site Paris", uncertainty: "", resultTco2e: null },
+    { id: newLineId(), assessmentId: id!, categoryId: "immobilisations", subcategory: "Bâtiment bureaux Lyon", data: 800, unitId: "m2", emissionFactorId: "ef_batiment", ventilation: "Site Lyon", uncertainty: "", resultTco2e: null },
+    // 2.3 Parc Informatique
+    { id: newLineId(), assessmentId: id!, categoryId: "achats_biens", subcategory: "Ordinateur portable", data: 25, unitId: "nombre", emissionFactorId: "ef_ordinateur", ventilation: "", uncertainty: "", resultTco2e: null },
+    { id: newLineId(), assessmentId: id!, categoryId: "achats_biens", subcategory: "Smartphone", data: 40, unitId: "nombre", emissionFactorId: "ef_smartphone", ventilation: "", uncertainty: "", resultTco2e: null },
+    { id: newLineId(), assessmentId: id!, categoryId: "achats_biens", subcategory: "Écran", data: 15, unitId: "nombre", emissionFactorId: "", ventilation: "", uncertainty: "", resultTco2e: null },
+    // 3.1 Matériel de bureau
+    { id: newLineId(), assessmentId: id!, categoryId: "achats_biens", subcategory: "Papier", data: 350, unitId: "kg", emissionFactorId: "ef_papier", ventilation: "", uncertainty: "", resultTco2e: null },
+    { id: newLineId(), assessmentId: id!, categoryId: "achats_biens", subcategory: "Carton", data: 120, unitId: "kg", emissionFactorId: "", ventilation: "", uncertainty: "", resultTco2e: null },
+    // 3.2 Prestations de services
+    { id: newLineId(), assessmentId: id!, categoryId: "achats_services", subcategory: "Hébergement et restauration", data: 85, unitId: "keuro", emissionFactorId: "", ventilation: "", uncertainty: "", resultTco2e: null },
+    { id: newLineId(), assessmentId: id!, categoryId: "achats_services", subcategory: "Assurance, conseil, honoraires", data: 320, unitId: "keuro", emissionFactorId: "ef_conseil", ventilation: "", uncertainty: "", resultTco2e: null },
+    { id: newLineId(), assessmentId: id!, categoryId: "achats_services", subcategory: "Nettoyage des bâtiments", data: 45, unitId: "keuro", emissionFactorId: "ef_nettoyage", ventilation: "", uncertainty: "", resultTco2e: null },
+    { id: newLineId(), assessmentId: id!, categoryId: "achats_services", subcategory: "Télécommunications", data: 28, unitId: "keuro", emissionFactorId: "ef_telecom", ventilation: "", uncertainty: "", resultTco2e: null },
+    // 4.1 Eaux usées
+    { id: newLineId(), assessmentId: id!, categoryId: "dechets", subcategory: "Eaux usées", data: 450, unitId: "tonne", emissionFactorId: "", ventilation: "Site Paris", uncertainty: "", resultTco2e: null },
+    // 4.2 Déchets triés
+    { id: newLineId(), assessmentId: id!, categoryId: "dechets", subcategory: "Carton/papier recyclé", data: 1800, unitId: "kg", emissionFactorId: "ef_dechets_recycl", ventilation: "", uncertainty: "", resultTco2e: null },
+    { id: newLineId(), assessmentId: id!, categoryId: "dechets", subcategory: "Plastique", data: 350, unitId: "kg", emissionFactorId: "ef_dechets_recycl", ventilation: "", uncertainty: "", resultTco2e: null },
+    { id: newLineId(), assessmentId: id!, categoryId: "dechets", subcategory: "DEEE", data: 120, unitId: "kg", emissionFactorId: "ef_dechets_recycl", ventilation: "", uncertainty: "", resultTco2e: null },
+    // 4.3 Déchets non triés
+    { id: newLineId(), assessmentId: id!, categoryId: "dechets", subcategory: "Ordures ménagères", data: 2200, unitId: "kg", emissionFactorId: "ef_dechets_enf", ventilation: "", uncertainty: "", resultTco2e: null },
+  ], [id]);
+
+  const handleImportConfirm = () => {
+    // Add new ventilations from imported sites
+    const importedSites = [...new Set(mockImportedLines.map(l => l.ventilation).filter(Boolean))];
+    for (const site of importedSites) {
+      addVentilation(site);
+    }
+    // ADD lines (don't replace)
+    for (const line of mockImportedLines) {
+      addLine(line);
+    }
+    setImportModalOpen(false);
+    setImportFileUploaded(false);
     toast.success("Template importé avec succès", {
-      description: `${importedLines.length} lignes importées pour ${assessment?.clientName}.`,
+      description: `${mockImportedLines.length} lignes ajoutées pour ${assessment?.clientName}.`,
     });
   };
 
@@ -148,7 +199,7 @@ export default function Bilan() {
         </div>
         <div className="flex flex-wrap gap-2">
           <button
-            onClick={handleImport}
+            onClick={() => { setImportModalOpen(true); setImportFileUploaded(false); }}
             className="inline-flex items-center gap-1.5 rounded-md border border-input bg-background px-3 py-1.5 text-sm font-medium hover:bg-accent hover:text-accent-foreground transition-colors cursor-pointer"
           >
             <UploadIcon className="size-4" />
@@ -203,13 +254,95 @@ export default function Bilan() {
           </TabsContent>
         ))}
       </Tabs>
+
+      {/* Import Modal */}
+      <Dialog open={importModalOpen} onOpenChange={setImportModalOpen}>
+        <DialogContent className="sm:max-w-lg">
+          <DialogHeader>
+            <DialogTitle>Importer un template de collecte</DialogTitle>
+            <DialogDescription>
+              Importez un fichier Excel (.xlsx) de collecte de données pour pré-remplir les tableaux.
+            </DialogDescription>
+          </DialogHeader>
+
+          {!importFileUploaded ? (
+            <div
+              onClick={() => setImportFileUploaded(true)}
+              className="border-2 border-dashed border-border rounded-lg p-8 text-center cursor-pointer hover:border-primary/50 hover:bg-accent/50 transition-colors"
+            >
+              <UploadIcon className="size-8 mx-auto text-muted-foreground mb-3" />
+              <p className="text-sm font-medium">Cliquez ou glissez-déposez un fichier</p>
+              <p className="text-xs text-muted-foreground mt-1">Formats acceptés : .xlsx, .xls, .csv</p>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {/* File uploaded indicator */}
+              <div className="flex items-center gap-3 rounded-lg border border-border bg-muted/30 p-3">
+                <FileSpreadsheetIcon className="size-8 text-green-600 shrink-0" />
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-medium truncate">Collecte_données_{assessment.clientName}_2025.xlsx</p>
+                  <p className="text-xs text-muted-foreground">148 Ko</p>
+                </div>
+                <CheckCircle2Icon className="size-5 text-green-600 shrink-0" />
+              </div>
+
+              {/* Preview */}
+              <div>
+                <p className="text-sm font-medium mb-2">{mockImportedLines.length} lignes détectées — Aperçu :</p>
+                <div className="rounded-md border overflow-hidden">
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead className="text-xs py-1.5">Catégorie</TableHead>
+                        <TableHead className="text-xs py-1.5">Sous-catégorie</TableHead>
+                        <TableHead className="text-xs py-1.5 text-right">Donnée</TableHead>
+                        <TableHead className="text-xs py-1.5">Unité</TableHead>
+                        <TableHead className="text-xs py-1.5">Site</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {mockImportedLines.slice(0, 10).map((line, i) => {
+                        const cat = categories.find(c => c.id === line.categoryId);
+                        const unit = allUnits.find(u => u.id === line.unitId);
+                        return (
+                          <TableRow key={i}>
+                            <TableCell className="text-xs py-1.5">{cat?.name ?? line.categoryId}</TableCell>
+                            <TableCell className="text-xs py-1.5">{line.subcategory}</TableCell>
+                            <TableCell className="text-xs py-1.5 text-right font-mono">{line.data?.toLocaleString("fr-FR") ?? "—"}</TableCell>
+                            <TableCell className="text-xs py-1.5">{unit?.label ?? line.unitId}</TableCell>
+                            <TableCell className="text-xs py-1.5">{line.ventilation || "—"}</TableCell>
+                          </TableRow>
+                        );
+                      })}
+                    </TableBody>
+                  </Table>
+                  {mockImportedLines.length > 10 && (
+                    <div className="px-3 py-1.5 bg-muted/30 text-xs text-muted-foreground border-t">
+                      … et {mockImportedLines.length - 10} lignes supplémentaires
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+
+          <DialogFooter>
+            <DialogClose render={<Button variant="outline" />}>
+              Annuler
+            </DialogClose>
+            <Button onClick={handleImportConfirm} disabled={!importFileUploaded}>
+              Importer {importFileUploaded ? `${mockImportedLines.length} lignes` : ""}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
 
 function ScopeCard({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-lg border border-border bg-card p-4">
+    <div className="rounded-lg border border-border bg-card p-4 transition-all hover:border-primary/50 hover:shadow-md hover:-translate-y-0.5 cursor-default">
       <p className="text-sm text-muted-foreground">{label}</p>
       <p className="text-xl font-semibold mt-1">
         {formatNumber(value)} <span className="text-sm font-normal text-muted-foreground">tCO2e</span>

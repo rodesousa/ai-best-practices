@@ -97,3 +97,24 @@
 - [ ] Cohérence visuelle sur toutes les pages
 
 **Notes:** Responsive: added collapsible sidebar with hamburger menu on mobile (<768px), responsive grid columns for scope cards (1 col mobile → 3 cols sm+), flex-wrap on bilan header buttons, responsive padding (p-4 mobile → p-6 desktop). Tables keep horizontal scroll via overflow-x-auto.
+
+---
+
+## Phase 10: Modal d'import template
+**Status:** ✅ DONE
+- [x] Remplacer le toast d'import par une modal
+- [x] Zone de drag & drop mockée (clic = upload simulé)
+- [x] Affichage fichier "uploadé" avec nom + taille
+- [x] Preview de 10 lignes sur les N importées (Catégorie, Sous-catégorie, Donnée, Unité, Site)
+- [x] Bouton confirmer qui AJOUTE les lignes (pas de remplacement)
+- [x] Sites du CSV ajoutés automatiquement comme ventilations
+
+**Notes:** Modal built avec shadcn Dialog. 25 lignes mockées basées sur la structure du CSV de collecte réel (Énergie Source Fixe/Mobile, Parc Immobilier/Informatique, Matériel bureau, Prestations services, Eaux usées, Déchets triés/non triés). Les colonnes Site du CSV sont mappées vers ventilation, les colonnes Nom du référent et Commentaire sont ignorées.
+
+---
+
+## Phase 11: Hover sur les scope cards
+**Status:** ✅ DONE
+- [x] Ajouter un effet hover visuel sur les cards Total / Scope 1 / Scope 3 de la page bilan
+
+**Notes:** Added transition + hover effects (border primary/50, shadow-md, slight -translate-y) on ScopeCard in bilan.tsx. Subtle lift + glow on hover.
