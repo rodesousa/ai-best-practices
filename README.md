@@ -4,6 +4,20 @@
 
 [README](./how-to-ralph/README.md)
 
+## SKILLS
+
+Claude Code skills live in [`skills/`](./skills/), one folder per skill.
+
+### doc-project
+
+[Skill](./skills/doc-project/SKILL.md)
+
+Skill (opt-in `/doc-project`) for building a tech project's documentation as an
+Obsidian vault (`docs/`), one file at a time, with human validation of each file
+like a review. Claude digs into the code to extract the truth (never inventing)
+and synthesizes it. The templates for each file live in
+[`templates.md`](./skills/doc-project/templates.md).
+
 ## Writing Better CLAUDE.md Files
 
 Practical guidelines derived from empirical research:
