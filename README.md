@@ -18,6 +18,17 @@ like a review. Claude digs into the code to extract the truth (never inventing)
 and synthesizes it. The templates for each file live in
 [`templates.md`](./skills/doc-project/templates.md).
 
+### decision-log
+
+[Skill](./skills/decision-log/SKILL.md)
+
+ADR-style skill: when a durable architecture/design decision is settled
+in a session, write it to the context's `decisions.md` (append-only)
+instead of leaving it in session memory. On re-surfacing, re-read the
+decision instead of re-explaining it. Works anywhere — brain, projects,
+any context. The user prefers one append-only file, never a `decisions/`
+folder.
+
 ## Writing Better CLAUDE.md Files
 
 Practical guidelines derived from empirical research:
