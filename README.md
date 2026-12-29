@@ -10,7 +10,6 @@
 
 ## SKILLS
 
-- [doc-project](./skills/doc-project/SKILL.md) — [templates](./skills/doc-project/templates.md)
 - [decision-log](./skills/decision-log/SKILL.md)
 
 ## WRITING BETTER CLAUDE.md FILES
