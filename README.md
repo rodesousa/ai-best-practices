@@ -4,6 +4,15 @@
 
 [README](./how-to-ralph/README.md)
 
+## DESIGN PATTERNS
+
+[design-patterns.md](./design-patterns.md)
+
+Inventory of known solutions by problem, ordered best to worst, each with its
+principle, advantages and drawbacks. Point the agent at it so it chooses among
+options you know (and you can review the choice); use it to revise. Started with
+rate limiting algorithms and in-memory purge/expiry strategies.
+
 ## SKILLS
 
 Claude Code skills live in [`skills/`](./skills/), one folder per skill.
