@@ -1,5 +1,6 @@
 # Context File Best Practices — AGENTS.md / CLAUDE.md
-Source: *Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?* (Gloaguen et al., 2026)
+Source: *Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?* (Gloaguen et al., 2026) — https://arxiv.org/abs/2602.11988v1
+Note: audit document, not a context file — do not load it at session start; open it when reviewing a CLAUDE.md/AGENTS.md.
 
 ---
 
